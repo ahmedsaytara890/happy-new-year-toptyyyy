@@ -228,7 +228,10 @@ body{
 
 /* ---------- birthday page ---------- */
 #s6{padding:calc(70px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
-.cake-head{flex:none;padding:0 6px 14px;text-align:center;animation:rise .8s ease both}
+.cake-head{flex:none;position:relative;z-index:3;margin:0 -14px 14px;padding:10px 18px 22px;text-align:center;
+  background:linear-gradient(180deg, rgba(4,7,15,.95) 0%, rgba(4,7,15,.88) 55%, rgba(4,7,15,0) 100%);
+  text-shadow:0 2px 14px rgba(4,7,15,.85),0 1px 3px rgba(4,7,15,.8);
+  animation:rise .8s ease both}
 .cake-date{font-size:clamp(19px,5.6vw,24px);font-weight:800;line-height:1.6;color:var(--gold2)}
 .cake-line{margin-top:10px;font-size:clamp(13.5px,3.9vw,16px);line-height:1.95;font-weight:700;
   color:rgba(240,245,255,.9);text-wrap:balance}
