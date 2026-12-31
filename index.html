@@ -509,6 +509,7 @@ body{
 
 <!-- 4. the emojis -->
 <section class="scene" id="s4">
+  <p class="opening" id="opening"></p>
   <div class="emoji-scroll">
     <div class="grid" id="grid"></div>
     <div class="ring-row">
@@ -578,6 +579,7 @@ const CONFIG = {
   },
 
   emojiPage: {
+    opening: "إن شاء الله أي ميموري هتحصل في السنة دي هتتحط هنا. إن شاء الله يا توبتي، بحبك.",
     emojis: ["☕", "📱", "💬", "🎧", "🌙", "☎️", "🤫", "🎙️", "😂", "🤣", "😅", "🙈", "😤", "🥲",
              "🤝", "🫶", "📸", "📸", "📸", "🎞️", "🖼️", "🚶", "🍽️", "🚗", "🎁", "❤️", "❤️", "✨", "🌟"],
     lightTiles: [],
@@ -764,6 +766,7 @@ let built = false;
 function buildEmojis() {
   if (built) return;
   built = true;
+  $('#opening').textContent = CONFIG.emojiPage.opening;
   const grid = $('#grid');
   CONFIG.emojiPage.emojis.forEach((e, i) => {
     const b = document.createElement('button');
