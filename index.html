@@ -232,6 +232,9 @@ body{
   background:linear-gradient(180deg, rgba(4,7,15,.95) 0%, rgba(4,7,15,.88) 55%, rgba(4,7,15,0) 100%);
   text-shadow:0 2px 14px rgba(4,7,15,.85),0 1px 3px rgba(4,7,15,.8);
   animation:rise .8s ease both}
+.cake-kicker{display:inline-block;margin:0 auto 12px;padding:5px 15px;border-radius:999px;
+  font-size:clamp(12px,3.4vw,14px);font-weight:800;letter-spacing:.4px;color:var(--gold2);
+  background:rgba(246,201,106,.12);border:1px solid rgba(246,201,106,.34)}
 .cake-date{font-size:clamp(19px,5.6vw,24px);font-weight:800;line-height:1.6;color:var(--gold2)}
 .cake-line{margin-top:10px;font-size:clamp(13.5px,3.9vw,16px);line-height:1.95;font-weight:700;
   color:rgba(240,245,255,.9);text-wrap:balance}
@@ -561,6 +564,7 @@ body{
 <!-- 6. the birthday page -->
 <section class="scene" id="s6">
   <div class="cake-head">
+    <p class="cake-kicker" id="cakeKicker"></p>
     <p class="cake-date" id="cakeDate"></p>
     <p class="cake-line" id="cakeLine1"></p>
     <p class="cake-line" id="cakeLine2"></p>
@@ -615,7 +619,7 @@ const CONFIG = {
   ],
 
   memoriesPage: {
-    title: "ميموريز السنة دي 2027",
+    title: "ميموريز السنة اللي فاتت 2026",
     subtitle: "إن شاء الله السنة الجاية نملاها بذكريات أكتر",
     items: [
       { emoji: "🫂", text: "فاكر أول حضن في حياتي، ومبسوط أوي إنه كان انتي أول حد أحضنه. فاكر تفاصيل اليوم وإحساس الحضن ونظرتك ليا." },
@@ -634,6 +638,7 @@ const CONFIG = {
 
   cake: {
     emoji: "🎂",
+    kicker: "ميموريز 2027",
     date: "النهاردة 1/1 اول يوم فالسنة",
     lines: [
       "وبرضو عيد ميلادك كل سنة ونتي طيبة ي توبتي وكل سنة ونتي جنبي وحبيبتي",
@@ -888,6 +893,7 @@ function buildAlbum() {
   if (albumBuilt) return;
   albumBuilt = true;
   const c = CONFIG.cake;
+  setBidiText($('#cakeKicker'), c.kicker);
   setBidiText($('#cakeDate'), c.date);
   $('#cakeLine1').textContent = c.lines[0];
   $('#cakeLine2').textContent = c.lines[1];
