@@ -220,6 +220,32 @@ body{
 .card-close{margin-top:24px;width:100%;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.07);color:#e8eeff;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer}
 .card-close:active{transform:scale(.98)}
+.card-photo{display:block;margin:0 auto 16px;max-width:100%;max-height:70vh;width:auto;height:auto;
+  border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.card.photo-view{max-width:min(94vw,430px);padding:12px}
+.card.photo-view .card-photo{max-height:68vh;margin-bottom:12px}
+.card.photo-view .card-close{margin-top:0}
+
+/* ---------- birthday page ---------- */
+#s6{padding:calc(70px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+.cake-head{flex:none;position:relative;z-index:3;margin:0 -14px 14px;padding:10px 18px 22px;text-align:center;
+  background:linear-gradient(180deg, rgba(4,7,15,.95) 0%, rgba(4,7,15,.88) 55%, rgba(4,7,15,0) 100%);
+  text-shadow:0 2px 14px rgba(4,7,15,.85),0 1px 3px rgba(4,7,15,.8);
+  animation:rise .8s ease both}
+.cake-date{font-size:clamp(19px,5.6vw,24px);font-weight:800;line-height:1.6;color:var(--gold2)}
+.cake-line{margin-top:10px;font-size:clamp(13.5px,3.9vw,16px);line-height:1.95;font-weight:700;
+  color:rgba(240,245,255,.9);text-wrap:balance}
+.cake-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:18px;
+  mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 calc(100% - 26px),transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12px,#000 calc(100% - 26px),transparent 100%)}
+.cake-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:2px}
+.cake-shot{padding:0;overflow:hidden;cursor:pointer;border-radius:18px;border:1px solid rgba(255,255,255,.13);
+  background:linear-gradient(180deg, rgba(21,34,64,.99), rgba(11,18,38,.99));
+  box-shadow:0 10px 24px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .16s ease;animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both}
+.cake-shot:active{transform:scale(.96)}
+.cake-shot img{display:block;width:100%;height:100%;object-fit:cover}
+.cake-shot.wide{grid-column:1 / -1}
 
 /* ---------- memories page ---------- */
 #s3{padding:calc(74px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));align-items:center;justify-content:center}
@@ -532,9 +558,23 @@ body{
   <p class="credit"><span dir="ltr">"We Wish You a Merry Christmas" Kevin MacLeod (incompetech.com), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener">CC BY 4.0</a></span></p>
 </section>
 
+<!-- 6. the birthday page -->
+<section class="scene" id="s6">
+  <div class="cake-head">
+    <p class="cake-date" id="cakeDate"></p>
+    <p class="cake-line" id="cakeLine1"></p>
+    <p class="cake-line" id="cakeLine2"></p>
+  </div>
+  <div class="cake-scroll">
+    <div class="cake-grid" id="cakeGrid"></div>
+  </div>
+  <div class="foot"><button class="btn btn-ghost" id="btnCakeBack" type="button"></button></div>
+</section>
+
 <div class="sheet" id="sheet">
-  <div class="card">
+  <div class="card" id="card">
     <div class="card-emoji" id="cardEmoji"></div>
+    <img class="card-photo" id="cardPhoto" alt="" hidden>
     <p class="card-text" id="cardText"></p>
     <button class="card-close" id="cardClose" type="button">تمام</button>
   </div>
@@ -575,7 +615,7 @@ const CONFIG = {
   ],
 
   memoriesPage: {
-    title: "ميموريز السنة دي 2026",
+    title: "ميموريز السنة دي 2027",
     subtitle: "إن شاء الله السنة الجاية نملاها بذكريات أكتر",
     items: [
       { emoji: "🫂", text: "فاكر أول حضن في حياتي، ومبسوط أوي إنه كان انتي أول حد أحضنه. فاكر تفاصيل اليوم وإحساس الحضن ونظرتك ليا." },
@@ -587,9 +627,27 @@ const CONFIG = {
   emojiPage: {
     opening: "إن شاء الله أي ميموري هتحصل في السنة دي هتتحط هنا. إن شاء الله يا توبتي، بحبك.",
     emojis: ["☕", "📱", "💬", "🎧", "🌙", "☎️", "🤫", "🎙️", "😂", "🤣", "😅", "🙈", "😤", "🥲",
-             "🤝", "🫶", "📸", "📸", "📸", "🎞️", "🖼️", "🚶", "🍽️", "🚗", "🎁", "❤️", "❤️", "✨", "🌟"],
+             "🤝", "🫶", "📸", "📸", "📸", "🎞️", "🖼️", "🚶", "🍽️", "🚗", "🎁", "🎂", "❤️", "❤️", "✨", "🌟"],
     lightTiles: [],
     ring: { emoji: "💍" }
+  },
+
+  cake: {
+    emoji: "🎂",
+    date: "النهاردة 1/1 اول يوم فالسنة",
+    lines: [
+      "وبرضو عيد ميلادك كل سنة ونتي طيبة ي توبتي وكل سنة ونتي جنبي وحبيبتي",
+      "و ان شاء الله عيد ميلادك الجاي هنحتفل بيه سوا ودبلتك منورة ايدي"
+    ],
+    back: "العودة للسابقة",
+    photos: [
+      { src: "photos/p1.jpg", ratio: "722 / 1280" },
+      { src: "photos/p2.jpg", ratio: "722 / 1280" },
+      { src: "photos/p3.jpg", ratio: "722 / 1280" },
+      { src: "photos/p4.jpg", ratio: "722 / 1280" },
+      { src: "photos/p5.jpg", ratio: "722 / 1280" },
+      { src: "photos/p6.jpg", ratio: "1280 / 722", wide: true }
+    ]
   },
 
   cards: {
@@ -780,7 +838,10 @@ function buildEmojis() {
     b.className = 'tile' + (CONFIG.emojiPage.lightTiles.indexOf(e) > -1 ? ' light' : '');
     b.textContent = e;
     b.style.animationDelay = (i * 42) + 'ms';
-    b.addEventListener('click', () => openCard(e, CONFIG.cards.locked));
+    b.addEventListener('click', () => {
+      if (CONFIG.cake && e === CONFIG.cake.emoji) { showScene('s6'); buildAlbum(); }
+      else openCard(e, CONFIG.cards.locked);
+    });
     grid.appendChild(b);
   });
   const ring = CONFIG.emojiPage.ring;
@@ -797,11 +858,62 @@ function setBidiText(el, text) {
 
 /* ---- card ---- */
 function openCard(emoji, text, long) {
+  const img = $('#cardPhoto');
+  img.hidden = true;
+  img.removeAttribute('src');
+  $('#card').classList.remove('photo-view');
+  $('#cardEmoji').hidden = false;
   $('#cardEmoji').textContent = emoji;
+  $('#cardText').hidden = false;
   $('#cardText').classList.toggle('long', !!long);
   setBidiText($('#cardText'), text);
   $('#sheet').classList.add('on');
 }
+
+/* full view of one photo, same sheet and close button */
+function openPhoto(src, alt) {
+  const img = $('#cardPhoto');
+  img.src = src;
+  img.alt = alt || '';
+  img.hidden = false;
+  $('#card').classList.add('photo-view');
+  $('#cardEmoji').hidden = true;
+  $('#cardText').hidden = true;
+  $('#sheet').classList.add('on');
+}
+
+/* ---- 6. the birthday page ---- */
+let albumBuilt = false;
+function buildAlbum() {
+  if (albumBuilt) return;
+  albumBuilt = true;
+  const c = CONFIG.cake;
+  setBidiText($('#cakeDate'), c.date);
+  $('#cakeLine1').textContent = c.lines[0];
+  $('#cakeLine2').textContent = c.lines[1];
+  $('#btnCakeBack').textContent = c.back;
+  const g = $('#cakeGrid');
+  c.photos.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cake-shot' + (p.wide ? ' wide' : '');
+    b.style.aspectRatio = p.ratio;
+    b.style.animationDelay = (i * 60) + 'ms';
+    const im = document.createElement('img');
+    im.src = p.src;
+    im.alt = '';
+    im.loading = 'lazy';
+    im.decoding = 'async';
+    b.appendChild(im);
+    b.addEventListener('click', () => openPhoto(p.src, ''));
+    g.appendChild(b);
+  });
+}
+
+$('#btnCakeBack').addEventListener('click', (e) => {
+  e.currentTarget.blur();
+  showScene('s4');
+});
 $('#sheet').addEventListener('click', (e) => {
   if (e.target.id === 'sheet' || e.target.id === 'cardClose') $('#sheet').classList.remove('on');
 });
