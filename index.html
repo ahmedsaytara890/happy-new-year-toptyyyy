@@ -158,7 +158,7 @@ body{
 .mute.off .off{display:block}
 
 /* ---------- emoji page ---------- */
-#s4{padding:calc(16px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+#s4{padding:calc(70px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
 .opening{font-size:clamp(14.5px,4vw,17px);line-height:1.9;font-weight:700;color:#f0f5ff;
   padding:6px 8px 16px;text-align:center;animation:rise .8s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -216,12 +216,12 @@ body{
 .card-close:active{transform:scale(.98)}
 
 /* ---------- memories page ---------- */
-#s3{padding:calc(22px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));align-items:center}
+#s3{padding:calc(74px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));align-items:center;justify-content:center}
 .mem-title{font-size:clamp(26px,8vw,34px);line-height:1.45;text-align:center;padding:4px 2px 0;
   animation:rise .8s ease both}
 .mem-sub{margin-top:12px;font-size:clamp(13.5px,3.8vw,16px);line-height:1.95;font-weight:700;
   color:rgba(240,245,255,.86);text-align:center;max-width:23em;animation:rise .8s ease .08s both}
-.mem-tiles{margin:auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:380px;padding:20px 0}
+.mem-tiles{margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:380px;padding:20px 0}
 .mem-tile{aspect-ratio:1;border-radius:22px;border:1px solid rgba(255,255,255,.14);cursor:pointer;
   font-size:clamp(32px,10.5vw,44px);line-height:1;
   background:linear-gradient(180deg, rgba(24,38,72,.99), rgba(11,18,38,.99));
@@ -229,7 +229,7 @@ body{
   display:flex;align-items:center;justify-content:center;transition:transform .16s ease;
   animation:pop .55s cubic-bezier(.2,.9,.3,1.2) both}
 .mem-tile:active{transform:scale(.94)}
-#s3 .foot{padding-top:0}
+#s3 .foot{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));padding:0}
 
 /* long card text (memories) */
 .card-text.long{font-size:clamp(15px,4.2vw,17.5px);font-weight:700;line-height:1.9;text-align:right}
