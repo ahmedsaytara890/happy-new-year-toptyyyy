@@ -631,10 +631,10 @@ const CONFIG = {
 
   cake: {
     emoji: "🎂",
-    date: "النهاردة 1/1 أول يوم في السنة",
+    date: "النهاردة 1/1 اول يوم فالسنة",
     lines: [
-      "عيد ميلادك كل سنة وانتي طيبة يا توبتي وكل سنة وانتي جنبي وحبيبتي",
-      "إن شاء الله عيد ميلادك الجاي هنحتفل بيه سوا ودبلتك منورة ايدي"
+      "وبرضو عيد ميلادك كل سنة ونتي طيبة ي توبتي وكل سنة ونتي جنبي وحبيبتي",
+      "و ان شاء الله عيد ميلادك الجاي هنحتفل بيه سوا ودبلتك منورة ايدي"
     ],
     back: "العودة للسابقة",
     photos: [
@@ -885,7 +885,7 @@ function buildAlbum() {
   if (albumBuilt) return;
   albumBuilt = true;
   const c = CONFIG.cake;
-  $('#cakeDate').textContent = c.date;
+  setBidiText($('#cakeDate'), c.date);
   $('#cakeLine1').textContent = c.lines[0];
   $('#cakeLine2').textContent = c.lines[1];
   $('#btnCakeBack').textContent = c.back;
